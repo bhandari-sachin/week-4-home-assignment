@@ -1,49 +1,50 @@
-
-
 public class Calculator {
 
-    private int result;    // Variable for the result
+    private double result; // double-precision result
 
-    public void reset() {  // Resets the result variable
-        result = 0;
+    public void reset() {
+        result = 0.0;
     }
 
-    public int getResult() {
+    public double getResult() {
         return result;
     }
 
-    public void add(int n) {
+    public void add(double n) {
         result = result + n;
     }
 
-    public void subtract(int n) {
-        result = result - 1;
+    public void subtract(double n) {
+        result = result - n;
     }
 
-    public void multiply(int n) {
-        // Not implemented yet
+    public void multiply(double n) {
+        result = result * n;
     }
 
-    public void divide(int n) {
-        // if (n == 0) throw new ArithmeticException("Cannot divide by zero");
+    public void divide(double n) {
+        if (n == 0.0) {
+            throw new ArithmeticException("Cannot divide by zero");
+        }
         result = result / n;
     }
 
-    public void square(int n) {
-        result = 2 * n;
+    public void square(double n) {
+        result = n * n;
     }
 
-    public void squareRoot(int n) {
-        // Not implemented yet
+    public void squareRoot(double n) {
+        if (n < 0.0) {
+            throw new IllegalArgumentException("Cannot take square root of negative number");
+        }
+        result = Math.sqrt(n);
     }
 
     public void powerOn() {
-        // Initial actions could be placed here
-        result = 0;
+        result = 0.0;
     }
 
     public void powerOff() {
-        // Final actions could be placed here
+        // nothing needed
     }
-
 }

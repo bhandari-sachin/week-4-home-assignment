@@ -1,18 +1,28 @@
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.fail;
+
+import java.util.stream.Stream;
 
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.params.provider.Arguments;
 
 public class ExtraTest extends AbstractParent {
 
     private static Calculator calculator = new Calculator();
-    private final double DELTA = 0.001;
+    private static final double DELTA = 0.001;
+
+    // Parameter arrays (input, expected)
+    private static final double[][] SQUARE_CASES = {
+            {2, 4},
+            {4, 16},
+            {5, 25}
+    };
 
     @BeforeAll
     public static void testPowerOn() {
@@ -31,36 +41,30 @@ public class ExtraTest extends AbstractParent {
     public void testReset() {
         System.out.println("  Reset calculator.");
         calculator.reset();
-        assertEquals(0, calculator.getResult(), "Reset failed");
+        assertEquals(0.0, calculator.getResult(), DELTA, "Reset failed");
     }
 
-    @Test
-    public void testSquare2() {
-        calculator.square(2);
-        assertEquals(4, calculator.getResult(), "Squaring number 2 is incorrect");
+    // Convert array -> MethodSource
+    static Stream<Arguments> squareCases() {
+        return Stream.of(SQUARE_CASES).map(a -> Arguments.of(a[0], a[1]));
     }
 
-    @Test
-    public void testSquare4() {
-        calculator.square(4);
-        assertEquals(16, calculator.getResult(), "Squaring number 4 is incorrect");
-    }
-
-    @Test
-    public void testSquare5() {
-        calculator.square(5);
-        assertEquals(25, calculator.getResult(), DELTA, "Squaring number 5 is incorrect");
+    @ParameterizedTest(name = "square({0}) = {1}")
+    @MethodSource("squareCases")
+    public void testSquareParameterized(double input, double expected) {
+        calculator.square(input);
+        assertEquals(expected, calculator.getResult(), DELTA, "Squaring is incorrect");
     }
 
     @Test
     public void testSquareRoot2() {
         calculator.squareRoot(2);
-        // Add assertXXX() here, expected result should be (int) Math.sqrt(2)
+        assertEquals(Math.sqrt(2), calculator.getResult(), DELTA, "Square root of 2 is incorrect");
     }
 
     @Test
     @DisplayName("Test negative square root")
     public void testSquareRootNegative() {
-        fail("TEST HAS NOT BEEN IMPLEMENTED YET.");
+        assertThrows(IllegalArgumentException.class, () -> calculator.squareRoot(-4));
     }
 }
